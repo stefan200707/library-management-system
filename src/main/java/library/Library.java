@@ -4,6 +4,10 @@ import java.util.*;
 import java.time.LocalDateTime;
 
 public class Library {
+    public String getStatistics() {
+        long available = books.stream().filter(Book::isAvailable).count();
+        return "Всего: " + books.size() + ", доступно: " + available + ", выдано: " + (books.size() - available);
+    }
 
     private List<Book> books = new ArrayList<>();
     private OperationLog log = new OperationLog();
