@@ -7,6 +7,7 @@ public class Library {
     public String getStatistics() {
         long available = books.stream().filter(Book::isAvailable).count();
         return "Всего: " + books.size() + ", доступно: " + available + ", выдано: " + (books.size() - available);
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     private List<Book> books = new ArrayList<>();
@@ -15,6 +16,7 @@ public class Library {
     public void addBook(Book book) {
         books.add(book);
         log.add(OperationLog.OperationType.ADD_BOOK, "Добавлена: " + book.getTitle());
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     public Book findBookById(int id) {
@@ -22,6 +24,7 @@ public class Library {
                 .filter(b -> b.getId() == id)
                 .findFirst()
                 .orElse(null);
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     public void borrowBook(int id) {
@@ -29,7 +32,9 @@ public class Library {
         if (b != null && b.isAvailable()) {
             b.setAvailable(false);
             log.add(OperationLog.OperationType.BORROW, "Выдана: " + b.getTitle());
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         }
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     public void returnBook(int id) {
@@ -37,11 +42,14 @@ public class Library {
         if (b != null && !b.isAvailable()) {
             b.setAvailable(true);
             log.add(OperationLog.OperationType.RETURN, "Возвращена: " + b.getTitle());
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         }
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     public void printOperationLog() {
         log.print();
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
 
     // =======================
@@ -49,6 +57,7 @@ public class Library {
     // =======================
     public static class OperationLog {
 
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         public enum OperationType { ADD_BOOK, BORROW, RETURN }
 
         public class Entry {
@@ -60,22 +69,29 @@ public class Library {
                 this.type = type;
                 this.description = description;
                 this.time = LocalDateTime.now();
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
             }
 
             @Override
             public String toString() {
                 return "[" + time + "] " + type + ": " + description;
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
             }
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         }
 
         private List<Entry> entries = new ArrayList<>();
 
         public void add(OperationType type, String description) {
             entries.add(new Entry(type, description));
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         }
 
         public void print() {
             entries.forEach(System.out::println);
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
         }
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
     }
+    public void removeBook(int id) { books.removeIf(b -> b.getId() == id); }
 }
